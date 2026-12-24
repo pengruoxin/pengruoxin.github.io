@@ -13,7 +13,7 @@ permalink: /
   <meta name="description" content="Ruoxin Peng, The Hong Kong Polytechnic University. Research on large model reuse through model reassembly, merging, and routing.">
   <link rel="canonical" href="https://pengruoxin.github.io/">
   <link rel="icon" href="/assets/img/profile.jpg">
-  <link rel="stylesheet" href="/assets/css/homepage.css?v=4">
+  <link rel="stylesheet" href="/assets/css/homepage.css?v=5">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
 </head>
 <body id="about-me">
@@ -100,19 +100,26 @@ permalink: /
     </section>
 
     <h1 id="-honors">🎖 Honors</h1>
-    <h3>National and Municipal Awards</h3>
-    <ul>
-      <li><em>2024</em>, Third Prize, Chinese Collegiate Computing Competition, Beijing Division (RiceNet).</li>
-      <li><em>2023</em>, Third Prize, National College Student Mathematics Competition (Non-Mathematics A).</li>
-      <li><em>2022</em>, Third Prize, Beijing College Student Mathematics Competition (Non-Mathematics A).</li>
-    </ul>
-    <h3>China Agricultural University</h3>
-    <ul>
-      <li><em>2024</em>, Second Prize, Chinese Collegiate Computing Competition (AI Applications).</li>
-      <li><em>2024</em>, Second Prize, Chinese Collegiate Computing Competition (Information Visualization Design).</li>
-      <li><em>2022</em>, Second Prize, Big Data Skills Competition.</li>
-      <li><em>2022, 2023, 2024</em>, Third-Class Academic Scholarship.</li>
-    </ul>
+    <div class="honors" tabindex="0" role="region" aria-labelledby="-honors">
+      <ul>
+        <li><em>2024:</em> <span>Chinese Collegiate Computing Competition, Beijing Division (RiceNet).</span></li>
+        <li><em>2024:</em> <span>Chinese Collegiate Computing Competition, CAU (AI Applications &amp; Information Visualization).</span></li>
+        <li><em>2023:</em> <span>National College Student Mathematics Competition.</span></li>
+        <li><em>2022:</em> <span>Beijing College Student Mathematics Competition.</span></li>
+        <li><em>2022:</em> <span>Big Data Skills Competition, CAU.</span></li>
+        <li><em>2022–2024:</em> <span>Academic Scholarship, China Agricultural University (three consecutive years).</span></li>
+      </ul>
+    </div>
+    <script>
+      // Keep four complete entries visible even when an award wraps.
+      const honors = document.querySelector('.honors');
+      const awards = [...honors.querySelectorAll('li')].slice(0, 4);
+      const sizeHonors = new ResizeObserver(() => {
+        const height = awards.reduce((sum, item) => sum + item.getBoundingClientRect().height, 0);
+        honors.style.maxHeight = Math.ceil(height) + 'px';
+      });
+      awards.forEach(item => sizeHonors.observe(item));
+    </script>
     <section id="education">
       <h1 id="-educations">📖 Educations</h1>
       <ul>
