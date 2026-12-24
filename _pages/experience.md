@@ -60,9 +60,9 @@ nav_order: 4
     </header>
 
     <article class="experience-entry">
-      <p class="experience-date">2026–Present</p>
+      <p class="experience-date">Jul 2026 – Dec 2026</p>
       <div>
-        <h3>Yuyi Robot · Large-Model Intern</h3>
+        <h3>Yuyi Robotics · Robotics &amp; AI Intern</h3>
         <p class="experience-context">Edge vision and system reliability</p>
         <ul>
           <li>Deployed and tuned a real-time vision model on Jetson AGX Orin, including TensorRT mixed-precision handling for a custom operator.</li>

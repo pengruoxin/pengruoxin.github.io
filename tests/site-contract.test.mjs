@@ -61,10 +61,10 @@ test("the rendered homepage identifies Peng Ruoxin and exposes verified academic
 
 test("the homepage explains the research area before presenting HeteroWeave", () => {
   const homepage = readFileSync(`${outputDirectory}/index.html`, "utf8");
-  const categoryPosition = homepage.indexOf("<strong>large model reuse</strong>");
+  const categoryPosition = homepage.indexOf("<strong>model reuse</strong>");
   const projectPosition = homepage.indexOf("HeteroWeave");
 
-  assert.match(homepage, /model reassembly, merging, and routing/);
+  assert.match(homepage, /reassembly, merging, and routing/);
   assert.ok(categoryPosition >= 0, "the public research category is missing");
   assert.ok(projectPosition > categoryPosition, "HeteroWeave appears before its research category is explained");
   assert.match(homepage, /HeteroWeave.*?accepted at .*?ICLR 2027.*?co-first author with Haiyun Qiu/s);
@@ -112,7 +112,9 @@ test("the experience page summarizes verified research and technical work", () =
   const experience = readFileSync(`${outputDirectory}/experience/index.html`, "utf8");
 
   assert.match(homepage, /2025SR1033477/);
-  assert.doesNotMatch(homepage, /Yuyi Robot|ImageNet-1K/);
+  assert.doesNotMatch(homepage, /ImageNet-1K/);
+  assert.match(homepage, /2026\.07 . 2026\.12.*Robotics &amp; AI Intern.*Yuyi Robotics/);
+  assert.match(homepage, /Always learning,.*always becoming\./);
   assert.match(experience, /Research Experience/);
   assert.match(experience, /HeteroWeave/);
   assert.match(experience, /Rice Classification and Quality Evaluation/);
