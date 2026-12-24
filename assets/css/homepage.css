@@ -36,7 +36,18 @@ h1, h3 { margin: 1em 0 .5em; line-height: 1.2; font-size: 1em }
 h1 { font-size: 1.4em; padding-bottom: .5em; border-bottom: 1px solid #f2f3f3 }
 ul { padding-left: 2em; margin-top: .5em }
 li { margin-bottom: .5em }
-.news { max-height: 220px; overflow-y: auto; padding-right: 10px }
+.news { max-height: 14em; overflow-y: auto; padding-right: .5em }
+.news ul { margin: 0; padding: 0 }
+.news li { display: grid; grid-template-columns: 1.5em 4.25em 3.35em 1fr; padding: .25em 0; margin: 0 }
+.news li::before { content: "•"; text-align: center }
+.news time { font-style: italic; font-variant-numeric: tabular-nums; white-space: nowrap }
+.news [aria-hidden] { white-space: nowrap; text-align: center }
+@media (max-width: 37.5em) {
+  .news { max-height: 15.2em }
+  .news li { grid-template-columns: 1.2em 4.25em 1fr; padding-block: .4em }
+  .news [aria-hidden] { text-align: left }
+  .news li span:last-child { grid-column: 2 / -1 }
+}
 code { font: 1em Monaco, Consolas, monospace; background: #fafafa; border: 1px solid #f2f3f3; padding: .1em; border-radius: 4px; box-shadow: 0 1px 1px #0002 }
 .badge { display: inline-block; background: #555; color: white; font: 11px/20px Verdana, sans-serif; padding-left: 5px; vertical-align: middle }
 .badge b { display: inline-block; margin-left: 5px; background: #007ec6; padding: 0 5px; font-weight: normal }

@@ -67,7 +67,13 @@ test("the homepage explains the research area before presenting HeteroWeave", ()
   assert.match(homepage, /reassembly, merging, and routing/);
   assert.ok(categoryPosition >= 0, "the public research category is missing");
   assert.ok(projectPosition > categoryPosition, "HeteroWeave appears before its research category is explained");
-  assert.match(homepage, /HeteroWeave.*?accepted at .*?ICLR 2027.*?co-first author with Haiyun Qiu/s);
+  assert.match(homepage, /Ruoxin Peng▲.*?Haiyun Qiu▲/s);
+  const news = homepage.match(/<div class="news".*?<\/div>/s)[0];
+  const dates = [...news.matchAll(/datetime="(\d{4}-\d{2})"/g)].map((match) => match[1]);
+  assert.equal(dates.length, 10);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  assert.match(news, /1 paper accepted at ICLR 2027 \(CCF-A\)!/);
+  assert.doesNotMatch(news, /CCF-A Workshop/);
   assert.match(homepage, /Conference Papers/);
   assert.match(homepage, /Education/);
 });
