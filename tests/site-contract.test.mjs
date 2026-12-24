@@ -114,6 +114,7 @@ test("the experience page summarizes verified research and technical work", () =
   assert.match(homepage, /2025SR1033477/);
   assert.doesNotMatch(homepage, /ImageNet-1K/);
   assert.match(homepage, /2026\.07 . 2026\.12.*Robotics &amp; AI Intern.*Yuyi Robotics/);
+  assert.match(homepage, /Hong(?:&nbsp;|\u00a0)Kong,(?:&nbsp;|\u00a0)China/);
   assert.match(homepage, /Always learning,.*always becoming\./);
   assert.match(experience, /Research Experience/);
   assert.match(experience, /HeteroWeave/);

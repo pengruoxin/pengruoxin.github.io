@@ -19,15 +19,17 @@ nav a::after { transition: transform .2s }
 nav button { display: none }
 #more { display: flex }
 .home { margin: 0 3em 0 0; font-weight: bold }
-main { align-items: start; margin-top: 1em; padding: 0 1em 2em; justify-content: space-between }
-aside { width: 175px; flex: none; position: sticky; top: 5em }
+main { column-gap: 32px; align-items: start; margin-top: 1em; padding: 0 1em 2em; justify-content: space-between }
+aside { width: max-content; min-width: 175px; flex: none; position: sticky; top: 5em }
 aside img { display: block; width: 100%; max-width: 175px; height: auto; border-radius: 50%; padding: 5px; border: 1px solid #f2f3f3 }
 aside h2 { font-size: 1.4em; margin: 10px 0; line-height: 1.2 }
 .motto { margin: 0 0 1em; font-style: italic; color: #616970 }
 .contacts p, .contacts a { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 0; white-space: nowrap; color: inherit; text-decoration: none }
+.contacts .location { width: max-content; flex-wrap: nowrap }
+.contacts .location span { white-space: nowrap; overflow-wrap: normal }
 .contacts i { width: 18px; text-align: center }
 .contacts a:hover { text-decoration: underline }
-article { width: min(78.81356%, calc(100% - 215px)); overflow-wrap: anywhere }
+article { min-width: 0; width: min(78.81356%, calc(100% - 215px)); overflow-wrap: anywhere }
 article p { margin: 0 0 .5em }
 h1, h3 { margin: 1em 0 .5em; line-height: 1.2; font-size: 1em }
 h1 { font-size: 1.4em; padding-bottom: .5em; border-bottom: 1px solid #f2f3f3 }
@@ -40,7 +42,7 @@ code { font: 1em Monaco, Consolas, monospace; background: #fafafa; border: 1px s
 .scholar { background: #4285f4; padding-right: 5px; text-decoration: none }
 .scholar:hover { background: #224b8d; color: white }
 @media (min-width: 80em) { nav, main { max-width: 1280px } }
-@media (max-width: 57.81249em) {
+@media (max-width: 924px) {
   main { display: block }
   article { width: 100%; padding: 0 }
   aside { position: static; display: flex; width: 100%; align-items: center; gap: 10px; margin-bottom: 1em }
