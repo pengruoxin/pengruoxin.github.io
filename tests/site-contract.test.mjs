@@ -143,7 +143,7 @@ test("the rendered site exposes the responsive and accessible academic visual sy
   assert.match(homepage, /id=["']featured-research["']/i);
   assert.match(homepage, /id=["']publications["']/i);
   assert.match(homepage, /id=["']education["']/i);
-  assert.match(homepage, /href=["']\/research\/["']/i);
+  assert.ok(homepage.includes("interested in <strong>model reuse</strong>,"));
 
   assert.match(stylesheet, /:focus-visible/);
   assert.match(stylesheet, /prefers-reduced-motion:\s*reduce/);
