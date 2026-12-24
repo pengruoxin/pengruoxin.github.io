@@ -7,7 +7,7 @@ a:hover { color: #102c57 }
 .skip-link { position: fixed; top: -5em; background: white; z-index: 3 }
 .skip-link:focus { top: 0 }
 header { position: sticky; top: 0; background: white; border-bottom: 1px solid #f2f3f3; z-index: 2 }
-nav, main { max-width: 925px; margin: auto; display: flex }
+nav, main { max-width: 1000px; margin: auto; display: flex }
 nav { padding: .5em; position: relative }
 nav a { position: relative; margin: 0 1em; padding: .5em 0; color: #7a8288; white-space: nowrap; text-decoration: none }
 nav a::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: #bdc1c4; transform: scaleX(0) }
@@ -31,6 +31,7 @@ aside h2 { font-size: 1.4em; margin: 10px 0; line-height: 1.2 }
 .contacts a:hover { text-decoration: underline }
 article { min-width: 0; width: min(78.81356%, calc(100% - 215px)); overflow-wrap: anywhere }
 article p { margin: 0 0 .5em }
+#research-interests { text-wrap: balance }
 h1, h3 { margin: 1em 0 .5em; line-height: 1.2; font-size: 1em }
 h1 { font-size: 1.4em; padding-bottom: .5em; border-bottom: 1px solid #f2f3f3 }
 ul { padding-left: 2em; margin-top: .5em }
@@ -41,7 +42,7 @@ code { font: 1em Monaco, Consolas, monospace; background: #fafafa; border: 1px s
 .badge b { display: inline-block; margin-left: 5px; background: #007ec6; padding: 0 5px; font-weight: normal }
 .scholar { background: #4285f4; padding-right: 5px; text-decoration: none }
 .scholar:hover { background: #224b8d; color: white }
-@media (min-width: 80em) { nav, main { max-width: 1280px } }
+@media (min-width: 80em) { nav, main { max-width: 1320px } }
 @media (max-width: 924px) {
   main { display: block }
   article { width: 100%; padding: 0 }
