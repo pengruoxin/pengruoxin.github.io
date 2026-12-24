@@ -1,0 +1,125 @@
+---
+layout: null
+title: About
+permalink: /
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruoxin PENG - Homepage</title>
+  <meta name="author" content="Peng Ruoxin">
+  <meta name="description" content="Ruoxin Peng, The Hong Kong Polytechnic University. Research in computer vision, model reassembly and efficient architecture search.">
+  <link rel="canonical" href="https://pengruoxin.github.io/">
+  <link rel="icon" href="/assets/img/profile.jpg">
+  <link rel="stylesheet" href="/assets/css/homepage.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
+</head>
+<body id="about-me">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header>
+  <nav aria-label="Sections">
+    <a class="home" href="#about-me">Homepage</a>
+    <a href="#about-me">About Me</a>
+    <a href="#-news">News</a>
+    <a href="#-papers">Papers</a>
+    <button type="button" aria-label="More sections" aria-expanded="false" aria-controls="more">☰</button>
+    <div id="more">
+    <a href="#-software">Software</a>
+    <a href="#-honors">Honors</a>
+    <a href="#-educations">Educations</a>
+
+    </div>
+  </nav>
+  <script>
+    const toggle = document.querySelector('nav button');
+    document.addEventListener('click', event => {
+      const open = event.target === toggle && toggle.getAttribute('aria-expanded') === 'false';
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  </script>
+</header>
+<main id="main-content">
+  <aside>
+    <img src="/assets/img/profile.jpg" alt="Ruoxin Peng" width="175" height="175">
+    <div><h2>Ruoxin PENG</h2><p>The Hong Kong Polytechnic University</p></div>
+    <div class="contacts">
+      <p>M.Sc. student in Artificial Intelligence and Big Data Computing</p>
+      <p><i class="fa-solid fa-location-dot fa-fw"></i> Hong Kong, China</p>
+      <a href="mailto:{{ site.data.socials.email }}" aria-label="Email"><i class="fa-solid fa-envelope fa-fw"></i> <span>Email</span></a>
+      <a href="https://github.com/{{ site.data.socials.github_username }}" aria-label="GitHub"><i class="fa-brands fa-github fa-fw"></i> <span>GitHub</span></a>
+      <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap fa-fw"></i> <span>Google Scholar</span></a>
+      <a href="{{ site.data.socials.cv_pdf }}" aria-label="CV"><i class="fa-solid fa-file-lines fa-fw"></i> <span>CV</span></a>
+    </div>
+  </aside>
+  <article>
+    <p id="research-interests">I’m a master’s student in Artificial Intelligence and Big Data Computing at The Hong Kong Polytechnic University. I received my bachelor’s degree from China Agricultural University, where I worked on computer vision for agriculture. My <a href="/research/">research</a> focuses on <strong>vision model reassembly and efficient architecture search</strong>. I study how to combine parts of pretrained models to improve accuracy while keeping computation costs low. Feel free to contact me at <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>!</p>
+
+    <h1 id="-news">🔥 News</h1>
+    <div class="news">
+      <ul>
+        <li><em>2026.12</em> 🎉🎉 Our paper <a href="https://openreview.net/forum?id=ZIhrnkI9L4">HeteroWeave</a> was accepted at <strong>ICLR 2027</strong>! I’m a co-first author with Haiyun Qiu.</li>
+        <li><em>2026.09</em> 🙌🙌 We released the <a href="https://github.com/pengruoxin/HeteroWeave">HeteroWeave code</a> for architecture search, training and evaluation.</li>
+        <li><em>2026</em> 🎉🎉 Our <a href="https://openreview.net/forum?id=l6HwDE5Qi5">paper on rice quality evaluation</a> was accepted at the AAAI 2026 AgriAI Workshop!</li>
+        <li><em>2025.09</em> 🎓 I started my master’s studies at The Hong Kong Polytechnic University.</li>
+        <li><em>2025.06</em> 🎓 I graduated from China Agricultural University with a B.Eng. in Data Science and Big Data Technology.</li>
+        <li><em>2025</em> 🎉🎉 Our paper on rice grain classification was accepted at CAIT 2025!</li>
+        <li><em>2024</em> 🎉🎉 My first-author paper on pig aggregation behavior appeared at ECPLF 2024!</li>
+      </ul>
+    </div>
+
+    <section id="publications">
+      <h1 id="-papers">📝 Papers</h1>
+      <p>▲ Equal contribution. † Corresponding author. <a class="badge scholar" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a></p>
+      <h3>Conference Papers</h3>
+      <ul>
+        <li id="featured-research"><p><span class="badge">ICLR<b>2027</b></span> <em><a href="https://openreview.net/forum?id=ZIhrnkI9L4">HeteroWeave: Variable-Cardinality Block Composition in Pretrained Model Reassembly</a></em></p>
+          <p><code>Ruoxin Peng▲</code>, Haiyun Qiu▲, Xingyu Wu†, Xun Zhou, Ping Guo, Liang Feng, Kay Chen Tan. <a href="/research/heteroweave/">Overview</a> · <a href="https://github.com/pengruoxin/HeteroWeave">Code</a></p></li>
+        <li><p><span class="badge">AAAI(Workshop)<b>2026</b></span> <em><a href="https://openreview.net/forum?id=l6HwDE5Qi5">An Overall Real-Time Mechanism for Classification and Quality Evaluation of Rice</a></em></p>
+          <p>Wanke Xia▲, <code>Ruoxin Peng▲</code>, Haoqi Chu, Xinlei Zhu, Zhiyu Yang, Yiting Zhao, Lili Yang†.</p></li>
+        <li><p><span class="badge">CAIT<b>2025</b></span> <em><a href="https://doi.org/10.1109/CAIT68620.2025.11424698">An Improved Pure Fully Connected Neural Network for Rice Grain Classification</a></em></p>
+          <p>Wanke Xia, Bo Lv†, Xunwen Xiang, <code>Ruoxin Peng</code>, Haoqi Chu, Xinlei Zhu, Zhiyu Yang, Lili Yang†.</p></li>
+        <li><p><span class="badge">ECPLF<b>2024</b></span> <em><a href="/publications/#peng2024pig">Intelligent Recognition of Live Pig Aggregation Behavior Based on Convolutional Neural Network</a></em></p>
+          <p><code>Ruoxin Peng</code>, Chao Liang†, Peiguang Xin.</p></li>
+      </ul>
+    </section>
+
+    <h1 id="-software">💻 Software Copyrights</h1>
+    <p>I’m the first student author of three software packages registered in China.</p>
+    <ul>
+      <li><em>2025</em>, Computer Vision-Based Pig Abnormal Behavior Recognition Software V1.0 · <code>2025SR1033477</code></li>
+      <li><em>2024</em>, Computer Vision-Based Pig Aggregation Degree Calculation Software V1.0 · <code>2024SR0594404</code></li>
+      <li><em>2024</em>, Rice Quality Inspection Software Based on Image Object Detection Technology V1.0 · <code>2024SR0125826</code></li>
+    </ul>
+    <h1 id="-honors">🎖 Honors</h1>
+    <h3>National and Municipal Awards</h3>
+    <ul>
+      <li><em>2024</em>, Third Prize, Chinese Collegiate Computing Competition, Beijing Division (RiceNet).</li>
+      <li><em>2023</em>, Third Prize, National College Student Mathematics Competition (Non-Mathematics A).</li>
+      <li><em>2022</em>, Third Prize, Beijing College Student Mathematics Competition (Non-Mathematics A).</li>
+    </ul>
+    <h3>China Agricultural University</h3>
+    <ul>
+      <li><em>2024</em>, Second Prize, Chinese Collegiate Computing Competition (AI Applications).</li>
+      <li><em>2024</em>, Second Prize, Chinese Collegiate Computing Competition (Information Visualization Design).</li>
+      <li><em>2022</em>, Second Prize, Big Data Skills Competition.</li>
+      <li><em>2022, 2023, 2024</em>, Third-Class Academic Scholarship.</li>
+    </ul>
+    <section id="education">
+      <h1 id="-educations">📖 Educations</h1>
+      <ul>
+        <li><em>2025.09 – 2027.03 (expected)</em>, M.Sc. in Artificial Intelligence and Big Data Computing, <code>The Hong Kong Polytechnic University</code>.</li>
+        <li><em>2021.09 – 2025.06</em>, B.Eng. in Data Science and Big Data Technology, <code>China Agricultural University</code>. GPA 3.76/4.00, ranked 5/30.</li>
+      </ul>
+    </section>
+  </article>
+</main>
+</body>
+</html>

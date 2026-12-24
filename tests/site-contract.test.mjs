@@ -41,7 +41,9 @@ test("tracked public source does not contain restricted terminology", () => {
     if (!existsSync(file) || !statSync(file).isFile()) continue;
     const contents = readFileSync(file);
     if (contents.includes(0)) continue;
-    assert.doesNotMatch(contents.toString("utf8"), restrictedPublicPattern, `restricted terminology found in ${file}`);
+    // Software registration numbers can contain a restricted run ID as a substring.
+    const publicText = contents.toString("utf8").replace(/\b20\d{2}SR\d{7}\b/g, "");
+    assert.doesNotMatch(publicText, restrictedPublicPattern, `restricted terminology found in ${file}`);
   }
 });
 
@@ -52,20 +54,20 @@ test("the rendered homepage identifies Peng Ruoxin and exposes verified academic
   assert.match(homepage, /https:\/\/pengruoxin\.github\.io/);
   assert.match(homepage, /https:\/\/github\.com\/pengruoxin/);
   assert.match(homepage, /scholar\.google\.com\/citations\?user=SluSJCYAAAAJ/);
-  assert.match(homepage, /mailto:yiwu1777@gmail\.com/);
+  assert.match(homepage, /mailto:ruoxinpeng01@gmail\.com/);
   assert.match(homepage, /href="[^"]*peng-ruoxin-cv\.pdf"/);
   assert.doesNotMatch(homepage, /You R\. Name|you@example\.com|Example University/);
 });
 
 test("the homepage explains the research area before presenting HeteroWeave", () => {
   const homepage = readFileSync(`${outputDirectory}/index.html`, "utf8");
-  const categoryPosition = homepage.indexOf("Vision Model Reassembly");
+  const categoryPosition = homepage.indexOf("vision model reassembly");
   const projectPosition = homepage.indexOf("HeteroWeave");
 
   assert.ok(categoryPosition >= 0, "the public research category is missing");
   assert.ok(projectPosition > categoryPosition, "HeteroWeave appears before its research category is explained");
-  assert.match(homepage, /Research Interests/);
-  assert.match(homepage, /Selected Publications/);
+  assert.match(homepage, /HeteroWeave.*?accepted at .*?ICLR 2027.*?co-first author with Haiyun Qiu/s);
+  assert.match(homepage, /Conference Papers/);
   assert.match(homepage, /Education/);
 });
 
@@ -94,9 +96,10 @@ test("the research index presents HeteroWeave as the category-first main project
   assert.doesNotMatch(researchIndex, restrictedPublicPattern);
 });
 
-test("the publications page contains the three verified research outputs", () => {
+test("the publications page contains the ICLR acceptance and earlier research outputs", () => {
   const publications = readFileSync(`${outputDirectory}/publications/index.html`, "utf8");
 
+  assert.match(publications, /HeteroWeave.*?ICLR 2027/s);
   assert.match(publications, /An Overall Real-Time Mechanism for Classification and Quality Evaluation of Rice/);
   assert.match(publications, /An Improved Pure Fully Connected Neural Network for Rice Grain Classification/);
   assert.match(publications, /Intelligent Recognition of Live Pig Aggregation Behavior Based on Convolutional Neural Network/);
@@ -107,7 +110,8 @@ test("the experience page summarizes verified research and technical work", () =
   const homepage = readFileSync(`${outputDirectory}/index.html`, "utf8");
   const experience = readFileSync(`${outputDirectory}/experience/index.html`, "utf8");
 
-  assert.match(homepage, /href=["']\/experience\/["']/i);
+  assert.match(homepage, /2025SR1033477/);
+  assert.doesNotMatch(homepage, /Yuyi Robot|ImageNet-1K/);
   assert.match(experience, /Research Experience/);
   assert.match(experience, /HeteroWeave/);
   assert.match(experience, /Rice Classification and Quality Evaluation/);
@@ -119,10 +123,10 @@ test("the experience page summarizes verified research and technical work", () =
 
 test("the rendered site exposes the responsive and accessible academic visual system", () => {
   const homepage = readFileSync(`${outputDirectory}/index.html`, "utf8");
-  const stylesheet = readFileSync(`${outputDirectory}/assets/css/academic.css`, "utf8");
+  const stylesheet = readFileSync(`${outputDirectory}/assets/css/homepage.css`, "utf8");
 
   assert.match(homepage, /<meta[^>]+name=["']viewport["'][^>]*>/i);
-  assert.match(homepage, /href=["'][^"']*\/assets\/css\/academic\.css[^"']*["']/i);
+  assert.match(homepage, /href=["'][^"']*\/assets\/css\/homepage\.css[^"']*["']/i);
   assert.match(homepage, /class=["'][^"']*skip-link[^"']*["'][^>]*href=["']#main-content["']/i);
   assert.match(homepage, /id=["']main-content["']/i);
   assert.match(homepage, /id=["']research-interests["']/i);

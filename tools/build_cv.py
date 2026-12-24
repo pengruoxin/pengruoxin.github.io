@@ -108,7 +108,7 @@ def build_cv():
         Paragraph("Peng Ruoxin", styles["name"]),
         Paragraph("M.Sc. Student · Artificial Intelligence and Big Data Computing", styles["tagline"]),
         Paragraph(
-            '<link href="mailto:yiwu1777@gmail.com">yiwu1777@gmail.com</link>  ·  '
+            '<link href="mailto:ruoxinpeng01@gmail.com">ruoxinpeng01@gmail.com</link>  ·  '
             '<link href="https://pengruoxin.github.io">pengruoxin.github.io</link>  ·  '
             '<link href="https://github.com/pengruoxin">GitHub</link>  ·  '
             '<link href="https://scholar.google.com/citations?user=SluSJCYAAAAJ&amp;hl=en">Google Scholar</link>',
@@ -139,7 +139,7 @@ def build_cv():
             "2021–2025",
             "China Agricultural University",
             "B.Eng. in Data Science and Big Data Technology · Beijing, China",
-            ["GPA: 3.76/4.00 · Rank: 5/29"],
+            ["GPA: 3.76/4.00 · Rank: 5/30"],
             styles,
         )
     )
