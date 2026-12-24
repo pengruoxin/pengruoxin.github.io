@@ -61,9 +61,10 @@ test("the rendered homepage identifies Peng Ruoxin and exposes verified academic
 
 test("the homepage explains the research area before presenting HeteroWeave", () => {
   const homepage = readFileSync(`${outputDirectory}/index.html`, "utf8");
-  const categoryPosition = homepage.indexOf("vision model reassembly");
+  const categoryPosition = homepage.indexOf("<strong>large model reuse</strong>");
   const projectPosition = homepage.indexOf("HeteroWeave");
 
+  assert.match(homepage, /model reassembly, merging, and routing/);
   assert.ok(categoryPosition >= 0, "the public research category is missing");
   assert.ok(projectPosition > categoryPosition, "HeteroWeave appears before its research category is explained");
   assert.match(homepage, /HeteroWeave.*?accepted at .*?ICLR 2027.*?co-first author with Haiyun Qiu/s);
